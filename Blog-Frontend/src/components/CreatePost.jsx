@@ -1,105 +1,105 @@
-import React,{useState} from 'react'
-import {createPost} from '../services/api'
-import {useNavigate} from 'react-router-dom'
+import React, { useState } from 'react'
+import { createPost } from '../services/api'
+import { useNavigate } from 'react-router-dom'
 
 
-export const CreatePost=()=>{
+export const CreatePost = () => {
 
 
-const navigate=useNavigate();
+    const navigate = useNavigate();
 
 
-const [post,setPost]=useState({
+    const [post, setPost] = useState({
 
-title:"",
-content:"",
-author:""
+        title: "",
+        content: "",
+        author: ""
 
-})
-
-
-
-const handleChange=(e)=>{
-
-setPost({
-
-...post,
-
-[e.target.name]:e.target.value
-
-})
-
-}
-
-
-const handleSubmit=async(e)=>{
-
-e.preventDefault();
-
-await createPost(post);
-
-navigate("/")
-
-}
+    })
 
 
 
-return(
+    const handleChange = (e) => {
 
-<div className="min-h-screen flex justify-center items-center bg-slate-950">
+        setPost({
 
-<form
-onSubmit={handleSubmit}
-className="bg-slate-900 p-10 rounded-xl w-full max-w-lg"
->
+            ...post,
 
-<h2 className="text-3xl text-cyan-400 mb-8">
+            [e.target.name]: e.target.value
 
-Create Post
+        })
 
-</h2>
+    }
 
 
+    const handleSubmit = async (e) => {
 
-<input
-name="title"
-placeholder="Title"
-onChange={handleChange}
-className="w-full p-4 mb-5 bg-slate-800 rounded"
-/>
+        e.preventDefault();
 
+        await createPost(post);
 
+        navigate("/")
 
-<textarea
-name="content"
-placeholder="Content"
-onChange={handleChange}
-className="w-full p-4 mb-5 bg-slate-800 rounded"
-/>
+    }
 
 
 
-<input
-name="author"
-placeholder="Author"
-onChange={handleChange}
-className="w-full p-4 mb-5 bg-slate-800 rounded"
-/>
+    return (
+
+        <div className="min-h-screen flex justify-center items-center bg-slate-950">
+
+            <form
+                onSubmit={handleSubmit}
+                className="bg-slate-900 p-10 rounded-xl w-full max-w-lg"
+            >
+
+                <h2 className="text-3xl text-cyan-400 mb-8">
+
+                    Create Post
+
+                </h2>
 
 
 
-<button
-className="bg-cyan-500 w-full py-3 rounded"
->
+                <input
+                    name="title"
+                    placeholder="Title"
+                    onChange={handleChange}
+                    className="w-full p-4 mb-5 bg-slate-800 rounded"
+                />
 
-Publish
 
-</button>
 
-</form>
+                <textarea
+                    name="content"
+                    placeholder="Content"
+                    onChange={handleChange}
+                    className="w-full p-4 mb-5 bg-slate-800 rounded"
+                />
 
-</div>
 
-)
+
+                <input
+                    name="author"
+                    placeholder="Author"
+                    onChange={handleChange}
+                    className="w-full p-4 mb-5 bg-slate-800 rounded"
+                />
+
+
+
+                <button
+                    className="bg-cyan-500 w-full py-3 rounded"
+                >
+
+                    Publish
+
+                </button>
+
+            </form>
+
+        </div>
+
+    )
 
 }

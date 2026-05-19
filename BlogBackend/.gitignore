@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+target/
+.idea/
+logs/
+temp/
+work/
+webapps/
+.smattomcat/
+.env
